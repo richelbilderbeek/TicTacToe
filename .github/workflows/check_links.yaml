@@ -1,5 +1,5 @@
 # Check links on the 20th day of the month.
-# 20th as the first letter of this repo is the 20th letter in the alphabet.
+# 20th as the first letter of the game name (TicTacToe) is the 20th letter in the alphabet.
 on:
   push:
   pull_request:
