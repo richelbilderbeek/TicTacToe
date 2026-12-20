@@ -11,7 +11,3 @@ The game Tic-Tac-Toe, written in C++.
 ![Tic-Tac-Toe v1.4](pics/GameTicTacToe_1_4.png)
 
 ![Tic-Tac-Toe v1.5](pics/GameTicTacToe_1_5.png)
-
-## Links
-
-- [Source code](https://github.com/richelbilderbeek/TicTacToe)
