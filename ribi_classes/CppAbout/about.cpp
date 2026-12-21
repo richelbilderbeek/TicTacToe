@@ -5,14 +5,8 @@
 #include <iostream>
 #include <iterator>
 
-
-
-
-
 #include <boost/lexical_cast.hpp>
 #include <boost/version.hpp>
-
-
 
 ribi::About::About(
     const std::string& author,
@@ -118,21 +112,6 @@ std::string ribi::About::GetAboutVersion() noexcept
   return "1.8";
 }
 
-std::vector<std::string> ribi::About::GetAboutVersionHistory() noexcept
-{
-  return {
-    "2011-01-07: version 1.0: initial version",
-    "2011-01-11: version 1.1: added simple getters",
-    "2011-09-12: version 1.2: added operator<<",
-    "2012-01-08: version 1.3: fixed grammatical error",
-    "2012-01-26: version 1.4: removed BOOST_FOREACH",
-    "2013-04-29: version 1.5: added #ifdefs for GCC 4.4.0",
-    "2013-09-05: version 1.6: transition to namespace ribi",
-    "2013-09-16: version 1.7: noexcept added",
-    "2015-11-30: version 1.8: pass std::string by const-reference"
-  };
-}
-
 std::string ribi::About::GetBoostVersion() noexcept
 {
   std::string s = BOOST_LIB_VERSION;
@@ -150,59 +129,3 @@ std::string ribi::About::GetStlVersion() noexcept
   return boost::lexical_cast<std::string>(__VERSION__);
 }
 
-std::ostream& ribi::operator<<(std::ostream& os,const About& a) noexcept
-{
-  {
-    const std::vector<std::string> v{a.CreateAboutText()};
-    std::copy(
-      std::begin(v),
-      std::end(v),
-      std::ostream_iterator<std::string>(os,"\n")
-    );
-  }
-  os
-    << '\n';
-  {
-    std::vector<std::string> v{a.CreateLibrariesUsedText()};
-    std::copy(
-      std::begin(v),
-      std::end(v),
-      std::ostream_iterator<std::string>(os,"\n")
-    );
-  }
-  os
-    << '\n';
-  {
-    std::vector<std::string> v{a.CreateVersionHistory()};
-    std::copy(
-      std::begin(v),
-      std::end(v),
-      std::ostream_iterator<std::string>(os,"\n")
-    );
-  }
-  os
-    << '\n'
-    << "Licence:\n";
-  {
-    std::vector<std::string> v{a.CreateLicenceText()};
-    std::copy(
-      begin(v),
-      end(v),
-      std::ostream_iterator<std::string>(os,"\n")
-    );
-  }
-  os
-    << '\n'
-    << "Source code built on "
-    << __DATE__
-    << " "
-    << __TIME__
-    << '\n'
-  #ifdef NDEBUG
-    << "Release version"
-  #else
-    << "Debug version"
-  #endif
-    << '\n';
-  return os;
-}

@@ -16,7 +16,6 @@ enum class Square
 
 std::string SquareToStr(const Square square) noexcept;
 int SquareToState(const Square square) noexcept;
-Square StateToSquare(const int state);
 
 } //~namespace tictactoe
 } //~namespace ribi

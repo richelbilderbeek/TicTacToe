@@ -33,31 +33,14 @@ struct Game
   ///GetCurrentPlayer returns whose turn it is.
   Player GetCurrentPlayer() const noexcept { return m_current_player; }
 
-  ///GetCurrentTurn returns the turn number.
-  int GetCurrentTurn() const noexcept;
 
-  ///GetSummarizedState returns an integer summarizing the
-  ///state, which is both tic-tac-toe board and whose turn it is.
-  ///In trinary, for lowest order digit:\n
-  ///# : content\n
-  ///0-8: board
-  ///9 : current turn\n
-  ///The current turn is stored as:\n
-  ///[#] : description\n
-  /// 0  : ERROR\n
-  /// 1  : player1\n
-  /// 2  : player2\n
-  int GetSummarizedState() const noexcept;
 
   static std::string GetVersion() noexcept;
-  static std::vector<std::string> GetVersionHistory() noexcept;
 
   Winner GetWinner() const noexcept;
 
   void Restart() noexcept;
 
-  ///SetSummarizedState sets the game its state
-  void SetSummarizedState(const int state) noexcept;
 
   ///Just display it as a string
   std::string ToTextCanvas() const noexcept;
@@ -69,8 +52,6 @@ struct Game
   Player m_current_player;
 };
 
-std::ostream& operator<<(std::ostream& os,const Game& t) noexcept;
-bool operator==(const Game& lhs, const Game& rhs) noexcept;
 
 } //~namespace tictactoe
 } //~namespace ribi

@@ -10,8 +10,6 @@ enum class Player
   player2
 };
 
-int PlayerToState(const Player player) noexcept;
-Player StateToPlayer(const int state);
 
 } //~namespace tictactoe
 } //~namespace ribi

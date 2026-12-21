@@ -74,9 +74,6 @@ private:
 
   void OnChanged();
 
-  #ifndef NDEBUG
-  static void Test() noexcept;
-  #endif
 };
 
 } //~namespace tictactoe

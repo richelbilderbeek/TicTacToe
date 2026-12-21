@@ -33,7 +33,6 @@ along with this program.If not, see <http://www.gnu.org/licenses/>.
 #include <QTimer>
 
 #include "tictactoeai.h"
-#include "tictactoeais.h"
 #include "tictactoeboard.h"
 #include "tictactoegame.h"
 #include "tictactoewidget.h"
@@ -51,10 +50,6 @@ ribi::tictactoe::QtTicTacToeWidget::QtTicTacToeWidget(
     m_player2{player2},
     m_widget(new Widget)
 {
-  #ifndef NDEBUG
-  Test();
-  #endif
-
   assert(m_widget);
   this->setMinimumHeight(64);
   this->setMinimumWidth(64);
@@ -191,23 +186,3 @@ void ribi::tictactoe::QtTicTacToeWidget::Restart() noexcept
 {
   m_widget->Restart();
 }
-
-#ifndef NDEBUG
-void ribi::tictactoe::QtTicTacToeWidget::Test() noexcept
-{
-  {
-    static bool is_tested{false};
-    if (is_tested) return;
-    is_tested = true;
-  }
-  for (auto ai: Ais().GetAll())
-  {
-    QtTicTacToeWidget w(ai,nullptr);
-    assert(w.GetWidget());
-  }
-  {
-    Widget w;
-    assert(!w.GetVersion().empty());
-  }
-}
-#endif

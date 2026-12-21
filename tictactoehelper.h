@@ -23,7 +23,6 @@ struct Helper
 
 
   Square PlayerToSquare(const Player player) const noexcept;
-  Player SquareToPlayer(const Square square) const;
   Winner SquareToWinner(const Square square) const;
 };
 

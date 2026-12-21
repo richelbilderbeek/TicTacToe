@@ -10,7 +10,6 @@ SOURCES += \
     $$PWD/tictactoewidget.cpp \
     $$PWD/tictactoekey.cpp \
     $$PWD/tictactoeai.cpp \
-    $$PWD/tictactoeais.cpp
 
 HEADERS  += \
     $$PWD/tictactoewinner.h \
@@ -23,5 +22,4 @@ HEADERS  += \
     $$PWD/tictactoefwd.h \
     $$PWD/tictactoekey.h \
     $$PWD/tictactoeai.h \
-    $$PWD/tictactoeais.h
 

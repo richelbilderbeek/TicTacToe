@@ -31,20 +31,16 @@ struct Widget
 
   boost::shared_ptr<const Game> GetGame() const noexcept { return m_game; }
 
-  int GetSummarizedState() const noexcept;
 
   static std::string GetVersion() noexcept;
-  static std::vector<std::string> GetVersionHistory() noexcept;
 
   Winner GetWinner() const noexcept;
 
-  void PressKey(const Key key) noexcept;
 
   void Restart() noexcept;
 
   void Select(const int x, const int y) noexcept;
 
-  std::string ToTextCanvas() const noexcept;
 
   ///Signal emitted when the widget is changed
   boost::signals2::signal<void ()> m_signal_changed;

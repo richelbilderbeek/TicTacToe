@@ -5,9 +5,7 @@
 #include <cassert>
 #include <iostream>
 
-#include "dotmatrixchar.h"
 #include "tictactoeai.h"
-#include "tictactoeais.h"
 #include "tictactoeboard.h"
 
 #include "tictactoegame.h"
@@ -34,7 +32,7 @@ int ribi::tictactoe::TicTacToeMenuDialog::ExecuteSpecific(const std::vector<std:
   {
     if (arg == "-e" || arg == "--1e") p1.reset(new AiEnforceDraw);
     if (arg == "-m" || arg == "--1m") p1.reset(new AiPlayRandom);
-    if (arg == "-h" || arg == "--1h") p1.reset(new AiEnforceWin);
+    if (arg == "-w" || arg == "--1h") p1.reset(new AiEnforceWin);
     if (arg == "-E" || arg == "--2e") p2.reset(new AiEnforceDraw);
     if (arg == "-M" || arg == "--2m") p2.reset(new AiPlayRandom);
     if (arg == "-H" || arg == "--2h") p2.reset(new AiEnforceWin);
@@ -83,7 +81,6 @@ ribi::About ribi::tictactoe::TicTacToeMenuDialog::GetAbout() const noexcept
     GetVersion(),
     GetVersionHistory()
   );
-  a.AddLibrary("DotMatrix version: " + DotMatrixChar::GetVersion());
   a.AddLibrary("tictactoe::Board version: " + tictactoe::Board::GetVersion());
   a.AddLibrary("tictactoe::Game version: " + tictactoe::Game::GetVersion());
   a.AddLibrary("tictactoe::Widget version: " + tictactoe::Widget::GetVersion());
@@ -98,7 +95,7 @@ ribi::Help ribi::tictactoe::TicTacToeMenuDialog::GetHelp() const noexcept
     {
       Help::Option('e',"1e","Player 1: easy"),
       Help::Option('m',"1m","Player 1: medium"),
-      Help::Option('h',"1h","Player 1: hard"),
+      Help::Option('w',"1h","Player 1: hard"),
       Help::Option('s',"silent","no output"),
       Help::Option('E',"2e","Player 2: easy"),
       Help::Option('M',"2m","Player 2: medium"),

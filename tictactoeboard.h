@@ -47,8 +47,6 @@ struct Board
   ///where the current turn is to player1.
   Board() noexcept;
 
-  ///TicTacToe contructor from summized state integer.
-  explicit Board(const int state);
 
   ///Can a player put his/her character at (x,y)?
   bool CanDoMove(const int x, const int y) const noexcept;
@@ -87,18 +85,11 @@ struct Board
   int GetSummarizedState() const noexcept;
 
   static std::string GetVersion() noexcept;
-  static std::vector<std::string> GetVersionHistory() noexcept;
   Winner GetWinner() const noexcept;
   void Restart() noexcept;
 
-  ///SetBoard sets a tic-tac-toe board.
-  void SetBoard(const boost::multi_array<Square,2>& board) noexcept;
 
-  ///SetSquare sets the value of square (x,y).
-  void SetSquare(const int x, const int y, const Square square_state) noexcept;
 
-  ///SetSummarizedState sets the board its state
-  void SetSummarizedState(const int state) noexcept;
 
   ///Display it as a multi-line string
   std::string ToTextCanvas() const noexcept;
@@ -113,12 +104,9 @@ struct Board
   ///NoEmptySquares determines whether there are no empty squares left.
   bool NoEmptySquares() const noexcept;
 
-  friend std::ostream& operator<<(std::ostream& os,const Board& t) noexcept;
 };
 
-std::ostream& operator<<(std::ostream& os,const Board& t) noexcept;
 
-bool operator==(const Board& lhs, const Board& rhs) noexcept;
 
 
 } //~namespace tictactoe

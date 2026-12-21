@@ -34,7 +34,6 @@ ribi::Help::Option::Option(
   }
 }
 
-
 ribi::Help::Help(
   const std::string& program_name,
   const std::string& program_description,
@@ -119,58 +118,18 @@ const std::vector<ribi::Help::Option> ribi::Help::AddDefaultOptions(const std::v
     w.push_back(q);
   }
 
-  //Sorts by short option
-  //Also checks if there are no short or long option occurring twice
+  //Sorts by short option.
+  //The constructor checks that no short or long option occurs twice
   std::sort(
     std::begin(w),
     std::end(w),
     [](const Option& lhs, const Option& rhs)
-      {
-        if (lhs.m_short == rhs.m_short)
-        {
-          std::stringstream msg;
-          msg
-            << __func__ << ": "
-            << "Every short option must be unique, "
-            << "supplied short option was '" << lhs.m_short
-            << "'"
-          ;
-          throw std::invalid_argument(msg.str());
-        }
-        if (lhs.m_long == rhs.m_long)
-        {
-          std::stringstream msg;
-          msg
-            << __func__ << ": "
-            << "Every long option must be unique, "
-            << "supplied long option was '" << lhs.m_long
-            << "'"
-          ;
-          throw std::invalid_argument(msg.str());
-        }
-        assert(lhs.m_short != rhs.m_short
-          && "Every short option must be unique");
-        assert(lhs.m_long != rhs.m_long
-          && "Every long option must be unique");
-        return lhs.m_short < rhs.m_short;
-      }
-    );
+    {
+      return lhs.m_short < rhs.m_short;
+    }
+  );
 
   return w;
-}
-
-std::string ribi::Help::GetVersion() noexcept
-{
-  return "1.2";
-}
-
-std::vector<std::string> ribi::Help::GetVersionHistory() noexcept
-{
-  return {
-    "201x-xx-xx: Version 1.0: initial version",
-    "2014-02-27: Version 1.1: started versioning",
-    "2016-03-19: Version 1.2: use of Boost.Test",
-  };
 }
 
 std::ostream& ribi::operator<<(std::ostream& os, const Help& help)
@@ -195,10 +154,3 @@ std::ostream& ribi::operator<<(std::ostream& os, const Help& help)
   return os;
 }
 
-bool ribi::operator==(const Help::Option& lhs, const Help::Option& rhs) noexcept
-{
-  return lhs.m_short == rhs.m_short
-    && lhs.m_long == rhs.m_long
-    && lhs.m_description == rhs.m_description
-  ;
-}

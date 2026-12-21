@@ -20,8 +20,6 @@ struct Ai
 {
   Ai() {}
   virtual ~Ai() noexcept {}
-  static std::string GetVersion() noexcept;
-  static std::vector<std::string> GetVersionHistory() noexcept;
   virtual std::pair<int,int> SuggestMove(const Game& game) const = 0;
   virtual std::string ToStr() const noexcept = 0;
 };

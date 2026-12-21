@@ -14,8 +14,6 @@ enum class Winner
   no_winner
 };
 
-std::string WinnerToStr(const Winner winner) noexcept;
-std::string WinnerToName(const Winner winner) noexcept;
 
 } //~namespace tictactoe
 } //~namespace ribi

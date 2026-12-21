@@ -1,6 +1,5 @@
 
 
-
 #include "tictactoeboard.h"
 
 #include <algorithm>
@@ -12,7 +11,6 @@
 
 #include "tictactoehelper.h"
 
-
 ///TicTacToe default contructor creates an empty board,
 ///where the current turn is to player1.
 ribi::tictactoe::Board::Board() noexcept
@@ -23,13 +21,6 @@ ribi::tictactoe::Board::Board() noexcept
   {
     m_board[i/3][i%3] = Square::empty;
   }
-}
-
-ribi::tictactoe::Board::Board(const int state)
-  : m_signal_changed{},
-    m_board(boost::extents[3][3])
-{
-  SetSummarizedState(state);
 }
 
 bool ribi::tictactoe::Board::CanDoMove(const int x, const int y) const noexcept
@@ -57,7 +48,6 @@ void ribi::tictactoe::Board::DoMove(const int x, const int y, const Player playe
   m_signal_changed(this);
 }
 
-
 ribi::tictactoe::Square ribi::tictactoe::Board::GetSquare(const int x, const int y) const noexcept
 {
   assert(CanGetSquare(x,y));
@@ -77,17 +67,6 @@ int ribi::tictactoe::Board::GetSummarizedState() const noexcept
 std::string ribi::tictactoe::Board::GetVersion() noexcept
 {
   return "1.6";
-}
-
-std::vector<std::string> ribi::tictactoe::Board::GetVersionHistory() noexcept
-{
-  std::vector<std::string> v {
-    "2010-09-19: version 1.3: made CanDoMove method a const member function",
-    "2014-01-27: version 1.4: added ToTextCanvas",
-    "2014-02-03: version 1.5: added m_signal_changed",
-    "2014-03-17: version 1.6: use enum classes, use of noexcept, extracted Game"
-  };
-  return v;
 }
 
 ribi::tictactoe::Winner ribi::tictactoe::Board::GetWinner() const noexcept
@@ -133,8 +112,6 @@ bool ribi::tictactoe::Board::NoEmptySquares() const noexcept
   return true;
 }
 
-
-
 void ribi::tictactoe::Board::Restart() noexcept
 {
   if (GetSummarizedState() == 0) return;
@@ -143,46 +120,6 @@ void ribi::tictactoe::Board::Restart() noexcept
   {
     m_board[i/3][i%3] = Square::empty;
   }
-  m_signal_changed(this);
-}
-
-void ribi::tictactoe::Board::SetBoard(const boost::multi_array<Square,2>& board) noexcept
-{
-  if (m_board == board) return;
-  m_board = board;
-  m_signal_changed(this);
-}
-
-void ribi::tictactoe::Board::SetSquare(
-  const int x, const int y, const Square square_state) noexcept
-{
-  if (m_board[x][y] == square_state) return;
-
-  m_board[x][y] = square_state;
-
-  //Internal test
-  assert(GetSquare(x,y)==square_state);
-
-  m_signal_changed(this);
-}
-
-void ribi::tictactoe::Board::SetSummarizedState(const int original_state) noexcept
-{
-  if (GetSummarizedState() == original_state) return;
-
-  assert(original_state >= 0);
-  assert(original_state < Helper().IntPower(3,9));
-
-  int s = original_state;
-  for (int i=0; i!=9; ++i)
-  {
-    m_board[i/3][i%3] = StateToSquare(s % 3);
-    s/=3;
-  }
-
-  //Internal check
-  assert(GetSummarizedState()==original_state);
-
   m_signal_changed(this);
 }
 
@@ -203,26 +140,3 @@ std::string ribi::tictactoe::Board::ToTextCanvas() const noexcept
   return t;
 }
 
-
-std::ostream& ribi::tictactoe::operator<<(std::ostream& os,const ribi::tictactoe::Board& t) noexcept
-{
-  os
-    << SquareToStr(t.GetSquare(0,0))
-    << SquareToStr(t.GetSquare(1,0))
-    << SquareToStr(t.GetSquare(2,0))
-    << '\n'
-    << SquareToStr(t.GetSquare(0,1))
-    << SquareToStr(t.GetSquare(1,1))
-    << SquareToStr(t.GetSquare(2,1))
-    << '\n'
-    << SquareToStr(t.GetSquare(0,2))
-    << SquareToStr(t.GetSquare(1,2))
-    << SquareToStr(t.GetSquare(2,2))
-  ;
-  return os;
-}
-
-bool ribi::tictactoe::operator==(const ribi::tictactoe::Board& lhs, const ribi::tictactoe::Board& rhs) noexcept
-{
-  return lhs.GetBoard() == rhs.GetBoard();
-}

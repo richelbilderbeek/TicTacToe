@@ -12,7 +12,6 @@
 
 #include <boost/math/constants/constants.hpp>
 
-#include "dotmatrixstring.h"
 
 
 

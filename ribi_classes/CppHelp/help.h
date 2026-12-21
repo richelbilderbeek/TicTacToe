@@ -38,8 +38,6 @@ struct Help
   const std::string& GetProgramDescription() const noexcept { return  m_program_description; }
   const std::string& GetProgramName() const noexcept { return  m_program_name; }
 
-  static std::string GetVersion() noexcept;
-  static std::vector<std::string> GetVersionHistory() noexcept;
 
   private:
 
@@ -55,7 +53,6 @@ struct Help
 
 };
 
-bool operator==(const Help::Option& lhs, const Help::Option& rhs) noexcept;
 std::ostream& operator<<(std::ostream& os, const Help& help);
 
 } //~namespace ribi

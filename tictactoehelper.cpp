@@ -10,10 +10,10 @@ ribi::tictactoe::Player ribi::tictactoe::Helper::GetOtherPlayer(
   switch (player)
   {
     case Player::player1: return Player::player2;
-    case Player::player2: return Player::player1;
+    default: break;
   }
-  assert(!"Should not get here");
-  return Player::player2;
+  assert(player == Player::player2);
+  return Player::player1;
 }
 
 int ribi::tictactoe::Helper::IntPower(const int base, const int exponent) const noexcept
@@ -36,33 +36,15 @@ ribi::tictactoe::Square ribi::tictactoe::Helper::PlayerToSquare(const ribi::tict
   switch (player)
   {
     case Player::player1: return Square::player1;
-    case Player::player2: return Square::player2;
+    default: break;
   }
-  assert(!"Should not get here");
-  return Square::player1;
+  assert(player == Player::player2);
+  return Square::player2;
 }
-
-ribi::tictactoe::Player ribi::tictactoe::Helper::SquareToPlayer(const ribi::tictactoe::Square square) const
-{
-  switch (square)
-  {
-    case Square::empty  : assert(!"Cannot convert empty square to player");
-    case Square::player1: return Player::player1;
-    case Square::player2: return Player::player2;
-  }
-  assert(!"Should not get here");
-  throw std::logic_error("SquareToPlayer: unknown square");
-}
-
 
 ribi::tictactoe::Winner ribi::tictactoe::Helper::SquareToWinner(const ribi::tictactoe::Square square) const
 {
-  switch (square)
-  {
-    case Square::empty  : assert(!"Cannot convert empty square to winner");
-    case Square::player1: return Winner::player1;
-    case Square::player2: return Winner::player2;
-  }
-  assert(!"Should not get here");
-  throw std::logic_error("SquareToWinner: unknown square");
+  assert(square != Square::empty && "Cannot convert empty square to winner");
+  if (square == Square::player1) return Winner::player1;
+  return Winner::player2;
 }

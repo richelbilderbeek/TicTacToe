@@ -2,31 +2,12 @@
 
 #include <cassert>
 
-
-
-
 #include <boost/shared_ptr.hpp>
 
 #include "tictactoeboard.h"
 #include "tictactoegame.h"
 #include "tictactoehelper.h"
 #include <random>
-
-
-
-std::string ribi::tictactoe::Ai::GetVersion() noexcept
-{
-  return "1.0";
-}
-
-std::vector<std::string> ribi::tictactoe::Ai::GetVersionHistory() noexcept
-{
-  return {
-    "2014-03-21: version 1.0: initial version"
-  };
-}
-
-std::vector<std::string> ribi::tictactoe::Ai::GetVersionHistory() noexcept;
 
 std::pair<int,int> ribi::tictactoe::AiEnforceDraw::SuggestMove(
   const ribi::tictactoe::Game& game

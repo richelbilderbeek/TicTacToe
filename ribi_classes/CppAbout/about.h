@@ -39,8 +39,6 @@ struct About
   ///Obtain the version of this About class itself
   static std::string GetAboutVersion() noexcept;
 
-  ///Obtain the version history of this About class itself
-  static std::vector<std::string> GetAboutVersionHistory() noexcept;
 
   ///Get the author of this class
   const std::string& GetAuthor() const noexcept { return m_author; }
@@ -61,9 +59,6 @@ struct About
   ///Get the date this class has been programmed on
   const std::string& GetProgrammedAt() const noexcept { return m_programmed_on; }
 
-  ///GetQtCreatorVersion returns the version number of the Qt Creator currently installed.
-  ///From http://www.richelbilderbeek.nl/CppGetQtCreatorVersion.htm
-  static std::string GetQtCreatorVersion() noexcept;
 
   ///GetStlVersion returns the version number of the GCC STL currently installed.
   ///From http://www.richelbilderbeek.nl/CppGetStlVersion.htm
@@ -112,7 +107,6 @@ struct About
 
 };
 
-std::ostream& operator<<(std::ostream& os,const About& a) noexcept;
 
 } //~namespace ribi
 

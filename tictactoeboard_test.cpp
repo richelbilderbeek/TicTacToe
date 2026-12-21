@@ -8,32 +8,6 @@ using namespace ribi::tictactoe;
 BOOST_AUTO_TEST_CASE(tictactoe_board)
 {
   {
-    //Check empty board state
-    {
-      Board t;
-      const int s = t.GetSummarizedState();
-      Board u(s);
-      assert(u == t);
-    }
-    //Check one-move states
-    for (int i=0; i!=9; ++i)
-    {
-      Board t;
-      t.DoMove(i/3,i%3,Player::player1);
-      const int s = t.GetSummarizedState();
-      Board u(s);
-      assert(u == t);
-    }
-    //Check two-move states
-    for (int i=0; i!=8; ++i)
-    {
-      Board t;
-      t.DoMove(i/3,i%3,Player::player1);
-      t.DoMove(i/3,(i+1)%3,Player::player2);
-      const int s = t.GetSummarizedState();
-      Board u(s);
-      assert(u == t);
-    }
     //Check draw detection
     {
       Board t;
@@ -115,19 +89,6 @@ BOOST_AUTO_TEST_CASE(tictactoe_board)
       Board t;
       t.DoMove(i/3,i%3,Player::player1);
       assert(!t.CanDoMove(i/3,i%3));
-    }
-    //Check all states
-    for (int i=0; i!=Helper().IntPower(3,9); ++i)
-    {
-      try
-      {
-        Board t(i);
-        assert(t.GetSummarizedState() == i);
-      }
-      catch (std::exception&)
-      {
-        //No problem
-      }
     }
   }
 }
