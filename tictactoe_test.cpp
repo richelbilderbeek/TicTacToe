@@ -770,6 +770,14 @@ private slots:
     QVERIFY(read("docs/play.md").contains("<iframe"));
   }
 
+  /// Tests R8.3: The 'Devlog' page has the posts of the devlog on itch.io, newest first
+  void devlog_is_newest_first()
+  {
+    const QStringList dates{find_all(read("docs/devlog.md"), R"(^(\d{4}-\d{2}-\d{2})\. )")};
+    QVERIFY(!dates.isEmpty());
+    QVERIFY(std::is_sorted(dates.rbegin(), dates.rend()));
+  }
+
   /// Tests R8.4: The visitors of each page are counted with GoatCounter, without using cookies
   void visitors_are_counted()
   {

@@ -18,6 +18,7 @@ nav = [
   { "Start" = "README.md"},
   "play.md",
   { "Screenshots" = "screenshots.md" },
+  { "Devlog" = "devlog.md" },
   { "Requirements" = "requirements.md" },
   "build.md",
   { "History" = "history.md" },
