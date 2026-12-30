@@ -7,6 +7,7 @@ and one of [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games
 ![Tic-Tac-Toe, version 2.0](screenshots/TicTacToe_2_0.png)
 
 - [Play it in your browser](play.md)
+  or at [itch.io](https://richelbilderbeek.itch.io/tictactoe)
 - [Download the Windows version](https://richelbilderbeek.github.io/TicTacToe/tictactoe_windows.zip): unzip it and run `tictactoe.exe`
 - [Download the Debian package](https://richelbilderbeek.github.io/TicTacToe/tictactoe.deb), for Debian 13 and Ubuntu 24.04 or newer:
   see [how to install it](#install-on-debian-and-ubuntu)

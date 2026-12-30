@@ -673,6 +673,12 @@ private slots:
     QVERIFY(read("docs/play.md").contains("<iframe src=\"game/tictactoe.html\""));
   }
 
+  /// Tests R6.4: The game can be played on itch.io
+  void game_is_on_itch()
+  {
+    QVERIFY(read("docs/README.md").contains("https://richelbilderbeek.itch.io/tictactoe"));
+  }
+
   /// Tests R6.5: Every change to the game is uploaded to itch.io automatically
   void game_is_uploaded_to_itch()
   {
