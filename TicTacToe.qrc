@@ -1,11 +1,13 @@
 <RCC>
     <qresource prefix="/images">
+        <file>O_big.png</file>
         <file>R.png</file>
+        <file>TicTacToeComputer.png</file>
+        <file>TicTacToeHuman.png</file>
         <file>TicTacToeModern.png</file>
         <file>TicTacToeO.png</file>
         <file>TicTacToeRetro.png</file>
         <file>TicTacToeX.png</file>
-        <file>TicTacToeComputer.png</file>
-        <file>TicTacToeHuman.png</file>
+        <file>X_big.png</file>
     </qresource>
 </RCC>

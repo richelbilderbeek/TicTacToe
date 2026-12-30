@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- The board of the game -->
+  <rect width="64" height="64" rx="6" fill="#fff"/>
+  <g fill="none" stroke="#000" stroke-width="4" stroke-linecap="round">
+    <path d="M23 5L20 59M41 5l3 54M5 23l54-3M5 41l54 3"/>
+    <path d="M27 27l10 10M27 37l10-10M8 8l8 8M8 16l8-8"/>
+    <circle cx="52" cy="12" r="5"/>
+    <circle cx="12" cy="52" r="5"/>
+  </g>
+</svg>

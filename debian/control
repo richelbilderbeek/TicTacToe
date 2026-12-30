@@ -1,0 +1,19 @@
+Source: tic-tac-toe
+Section: games
+Priority: optional
+Maintainer: Richèl Bilderbeek <richel@richelbilderbeek.nl>
+Build-Depends: debhelper-compat (= 13), qt6-base-dev
+Standards-Version: 4.6.2
+Homepage: https://richelbilderbeek.github.io/TicTacToe/
+Vcs-Git: https://github.com/richelbilderbeek/TicTacToe.git
+Vcs-Browser: https://github.com/richelbilderbeek/TicTacToe
+Rules-Requires-Root: no
+
+Package: tic-tac-toe
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: qt6-qpa-plugins, qt6-wayland
+Description: classic game tic-tac-toe
+ Get three crosses or circles in a row: horizontally, vertically or
+ diagonally. Play against another human or against a computer that is
+ easy, medium or hard.

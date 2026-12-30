@@ -1,0 +1,102 @@
+/* The theme of the website matches the theme of the game:
+   the gradient of its menu and its cross and circle, in black on white */
+
+:root {
+  --md-primary-fg-color: #808080;
+  --md-primary-fg-color--light: #c0c0c0;
+  --md-primary-fg-color--dark: #404040;
+  --md-primary-bg-color: #000;
+  --md-primary-bg-color--light: #000000b3;
+  --md-accent-fg-color: #606060;
+}
+
+/* The gradient of the menu */
+.md-header,
+.md-footer {
+  background: linear-gradient(to bottom right, #808080, #ffffff);
+  color: #000;
+}
+
+.md-header__title,
+.md-typeset h1 {
+  font-family: "Courier New", "Liberation Mono", monospace;
+  font-weight: bold;
+}
+
+.md-footer-meta {
+  background: transparent;
+}
+
+.md-footer__link,
+.md-footer__direction,
+.md-footer-meta.md-typeset a,
+.md-copyright,
+.md-copyright a,
+.md-copyright__highlight {
+  color: #000 !important;
+  opacity: 1;
+}
+
+.md-nav__item .md-nav__link--active {
+  color: #000;
+  font-weight: bold;
+}
+
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button) {
+  color: #000;
+  text-decoration: underline;
+}
+
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button):hover {
+  color: #606060;
+}
+
+/* The title is between a cross and a circle, on lines drawn by a marker */
+.md-typeset h1 {
+  background:
+    url("../pics/X_big.png") 0.4rem center / 2.6rem 2.6rem no-repeat,
+    url("../pics/O_big.png") calc(100% - 0.4rem) center / 2.6rem 2.6rem no-repeat,
+    #fff;
+  border-bottom: 0.35rem solid #000;
+  border-radius: 0.2rem;
+  border-top: 0.35rem solid #000;
+  color: #000;
+  min-height: 3.4rem;
+  padding: 0.8rem 3.4rem;
+  text-align: center;
+}
+
+@media (max-width: 45em) {
+  .md-typeset h1 {
+    font-size: 1.1rem;
+  }
+}
+
+.md-typeset h2 {
+  border-bottom: 0.15rem solid #000;
+}
+
+/* The bullets are crosses and circles, as the players take turns */
+.md-typeset ul:not([class]) > li {
+  list-style: none;
+  position: relative;
+}
+
+.md-typeset ul:not([class]) > li::before {
+  background: url("../pics/X_big.png") center / contain no-repeat;
+  content: "";
+  height: 0.55rem;
+  left: -0.95rem;
+  position: absolute;
+  top: 0.4rem;
+  width: 0.55rem;
+}
+
+.md-typeset ul:not([class]) > li:nth-child(2n)::before {
+  background-image: url("../pics/O_big.png");
+}
+
+.md-typeset table:not([class]) th {
+  background-color: #000;
+  color: #fff;
+}

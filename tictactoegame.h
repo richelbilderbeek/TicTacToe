@@ -1,59 +1,45 @@
 #ifndef TICTACTOEGAME_H
 #define TICTACTOEGAME_H
 
-#include <iostream>
+#include <array>
+#include <vector>
 
+/// What is on a square. The cross is the first player, the circle the second
+enum class Square { empty, cross, circle };
 
+/// Who has won
+enum class Winner { none, cross, circle, draw };
 
-
-#include <boost/shared_ptr.hpp>
-#include <boost/signals2.hpp>
-
-#include "tictactoeplayer.h"
-#include "tictactoewinner.h"
-#include "tictactoefwd.h"
-
-
-namespace ribi {
-namespace tictactoe {
-
-///Manages a Board to follow the rules
-struct Game
+/// A place on the board, where (0, 0) is the top-left
+struct Move
 {
-  Game() noexcept;
-
-  ///Can the current player put his/her character at (x,y)?
-  bool CanDoMove(const int x, const int y) const noexcept;
-
-  ///DoMove lets the current player put his/her token at a certain position on the board.
-  void DoMove(const int x, const int y) noexcept;
-
-  boost::shared_ptr<const Board> GetBoard() const noexcept;
-
-  ///GetCurrentPlayer returns whose turn it is.
-  Player GetCurrentPlayer() const noexcept { return m_current_player; }
-
-
-
-  static std::string GetVersion() noexcept;
-
-  Winner GetWinner() const noexcept;
-
-  void Restart() noexcept;
-
-
-  ///Just display it as a string
-  std::string ToTextCanvas() const noexcept;
-
-  boost::signals2::signal<void(Game*)> m_signal_changed;
-
-  private:
-  boost::shared_ptr<Board> m_board;
-  Player m_current_player;
+  int x;
+  int y;
 };
 
+/// The rules of tic-tac-toe
+class TicTacToeGame
+{
+public:
+  TicTacToeGame();
 
-} //~namespace tictactoe
-} //~namespace ribi
+  /// Is this square empty and is the game still going on?
+  bool can_do_move(const Move& move) const;
+
+  /// Put a cross or circle on the board, after which the other player has the turn
+  void do_move(const Move& move);
+
+  /// Whose turn is it? Square::cross or Square::circle
+  Square get_current_player() const;
+
+  /// All moves that can be done
+  std::vector<Move> get_moves() const;
+
+  Square get_square(const Move& move) const;
+  Winner get_winner() const;
+
+private:
+  std::array<Square, 9> m_squares;
+};
 
 #endif // TICTACTOEGAME_H

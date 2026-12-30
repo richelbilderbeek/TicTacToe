@@ -1,7 +1,17 @@
-#include "tictactoemenudialog.h"
+#include <QApplication>
+
+#include "qttictactoewindow.h"
 
 int main(int argc, char * argv[])
 {
-  const std::vector<std::string> args { ribi::MenuDialog::ConvertArguments(argc,argv) };
-  return ribi::tictactoe::TicTacToeMenuDialog().Execute(args);
+  QApplication application(argc, argv);
+  QtTicTacToeWindow window;
+#ifdef Q_OS_WASM
+  // In the browser, the game fills the web page, without a window frame
+  window.setWindowFlags(Qt::FramelessWindowHint);
+  window.showMaximized();
+#else
+  window.show();
+#endif
+  return application.exec();
 }

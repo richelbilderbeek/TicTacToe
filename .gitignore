@@ -31,3 +31,21 @@ Makefile
 
 # Generated when building the website
 site/
+/docs/tictactoe.deb
+
+# Generated when building the Debian package
+/debian/.debhelper/
+/debian/tic-tac-toe/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars
+*.gcda
+*.gcno
+/tictactoe
+/tictactoe_test
+/docs/tictactoe_windows.zip
+moc_*
+qrc_*
+.qmake.stash
+__pycache__/
+/docs/game/

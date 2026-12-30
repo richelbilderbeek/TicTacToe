@@ -11,3 +11,15 @@ Zensical
 codecov
 io
 tac
+GPL
+GoatCounter
+README
+Debian
+Ubuntu
+richelbilderbeek
+github
+https
+Devlog
+devlog
+VCL
+unzip

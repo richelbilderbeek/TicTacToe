@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Tic-Tac-Toe
+GenericName=Board game
+Comment=Get three crosses or circles in a row
+Exec=/usr/games/tictactoe
+Icon=tic-tac-toe
+Terminal=false
+Categories=Game;BoardGame;
+Keywords=tic-tac-toe;noughts;crosses;three;row;

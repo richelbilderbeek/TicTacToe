@@ -1,61 +1,76 @@
 #include "tictactoegame.h"
 
+#include <algorithm>
 #include <cassert>
-#include <iostream>
 
-#include "tictactoeai.h"
-#include "tictactoeboard.h"
-#include "tictactoehelper.h"
+namespace {
 
-ribi::tictactoe::Game::Game() noexcept
-  : m_signal_changed{},
-    m_board(new Board),
-    m_current_player(Player::player1)
+/// The indices of the squares of all rows, columns and diagonals
+const std::array<std::array<int, 3>, 8> lines{{
+  {0, 1, 2}, {3, 4, 5}, {6, 7, 8},
+  {0, 3, 6}, {1, 4, 7}, {2, 5, 8},
+  {0, 4, 8}, {2, 4, 6}
+}};
 
+int to_index(const Move& move)
 {
+  assert(move.x >= 0 && move.x < 3);
+  assert(move.y >= 0 && move.y < 3);
+  return (move.y * 3) + move.x;
 }
 
-bool ribi::tictactoe::Game::CanDoMove(const int x, const int y) const noexcept
+} // namespace
+
+TicTacToeGame::TicTacToeGame()
 {
-  return GetBoard()->CanDoMove(x,y);
+  m_squares.fill(Square::empty);
 }
 
-void ribi::tictactoe::Game::DoMove(const int x, const int y) noexcept
+bool TicTacToeGame::can_do_move(const Move& move) const
 {
-  assert(CanDoMove(x,y));
-  m_board->DoMove(x,y,m_current_player);
-  m_current_player = (m_current_player == Player::player1 ? Player::player2 : Player::player1);
+  return get_square(move) == Square::empty && get_winner() == Winner::none;
 }
 
-boost::shared_ptr<const ribi::tictactoe::Board> ribi::tictactoe::Game::GetBoard() const noexcept
+void TicTacToeGame::do_move(const Move& move)
 {
-  assert(m_board);
-  return m_board;
+  assert(can_do_move(move));
+  const Square player{get_current_player()};
+  m_squares[to_index(move)] = player;
 }
 
-std::string ribi::tictactoe::Game::GetVersion() noexcept
+Square TicTacToeGame::get_current_player() const
 {
-  return "1.0";
+  const auto n_empty = std::count(m_squares.begin(), m_squares.end(), Square::empty);
+  return n_empty % 2 == 1 ? Square::cross : Square::circle;
 }
 
-ribi::tictactoe::Winner ribi::tictactoe::Game::GetWinner() const noexcept
+std::vector<Move> TicTacToeGame::get_moves() const
 {
-  return GetBoard()->GetWinner();
-}
-
-void ribi::tictactoe::Game::Restart() noexcept
-{
-  m_board->Restart();
-
-  if (m_current_player != Player::player1)
+  std::vector<Move> moves;
+  for (int i = 0; i != 9; ++i)
   {
-    m_current_player = Player::player1;
-    m_signal_changed(this);
+    const Move move{i % 3, i / 3};
+    if (can_do_move(move)) moves.push_back(move);
   }
+  return moves;
 }
 
-std::string ribi::tictactoe::Game::ToTextCanvas() const noexcept
+Square TicTacToeGame::get_square(const Move& move) const
 {
-  return GetBoard()->ToTextCanvas();
+  return m_squares[to_index(move)];
 }
 
+Winner TicTacToeGame::get_winner() const
+{
+  for (const std::array<int, 3>& line: lines)
+  {
+    const Square first{m_squares[line[0]]};
+    const bool is_full{first != Square::empty};
+    if (is_full && first == m_squares[line[1]] && first == m_squares[line[2]])
+    {
+      return first == Square::cross ? Winner::cross : Winner::circle;
+    }
+  }
+  const bool is_draw{std::count(m_squares.begin(), m_squares.end(), Square::empty) == 0};
+  return is_draw ? Winner::draw : Winner::none;
+}
