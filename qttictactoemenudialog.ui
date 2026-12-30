@@ -20,7 +20,7 @@
    <string>TicTacToe</string>
   </property>
   <property name="windowIcon">
-   <iconset resource="GameTicTacToe.qrc">
+   <iconset resource="TicTacToe.qrc">
     <normaloff>:/images/R.png</normaloff>:/images/R.png</iconset>
   </property>
   <property name="styleSheet">
@@ -43,7 +43,7 @@ QLabel { font: 48px &quot;Courier New&quot;, courier, monospace }</string>
       <string/>
      </property>
      <property name="pixmap">
-      <pixmap resource="GameTicTacToe.qrc">:/images/GameTicTacToeModern.png</pixmap>
+      <pixmap resource="TicTacToe.qrc">:/images/TicTacToeModern.png</pixmap>
      </property>
     </widget>
    </item>
@@ -95,7 +95,7 @@ QLabel { font: 48px &quot;Courier New&quot;, courier, monospace }</string>
          <string/>
         </property>
         <property name="pixmap">
-         <pixmap resource="GameTicTacToe.qrc">:/images/GameTicTacToeHuman.png</pixmap>
+         <pixmap resource="TicTacToe.qrc">:/images/TicTacToeHuman.png</pixmap>
         </property>
         <property name="scaledContents">
          <bool>true</bool>
@@ -128,7 +128,7 @@ QLabel { font: 48px &quot;Courier New&quot;, courier, monospace }</string>
          <string/>
         </property>
         <property name="pixmap">
-         <pixmap resource="GameTicTacToe.qrc">:/images/GameTicTacToeComputer.png</pixmap>
+         <pixmap resource="TicTacToe.qrc">:/images/TicTacToeComputer.png</pixmap>
         </property>
         <property name="scaledContents">
          <bool>true</bool>
@@ -163,7 +163,7 @@ QLabel { font: 48px &quot;Courier New&quot;, courier, monospace }</string>
       <string/>
      </property>
      <property name="pixmap">
-      <pixmap resource="GameTicTacToe.qrc">:/images/R.png</pixmap>
+      <pixmap resource="TicTacToe.qrc">:/images/R.png</pixmap>
      </property>
      <property name="scaledContents">
       <bool>true</bool>
@@ -198,7 +198,7 @@ QLabel { font: 48px &quot;Courier New&quot;, courier, monospace }</string>
       <string/>
      </property>
      <property name="pixmap">
-      <pixmap resource="GameTicTacToe.qrc">:/images/GameTicTacToeX.png</pixmap>
+      <pixmap resource="TicTacToe.qrc">:/images/TicTacToeX.png</pixmap>
      </property>
      <property name="scaledContents">
       <bool>true</bool>
@@ -224,7 +224,7 @@ QLabel { font: 48px &quot;Courier New&quot;, courier, monospace }</string>
   </layout>
  </widget>
  <resources>
-  <include location="GameTicTacToe.qrc"/>
+  <include location="TicTacToe.qrc"/>
  </resources>
  <connections/>
 </ui>

@@ -32,11 +32,11 @@ void ribi::tictactoe::QtTicTacToeWinnerDialog::SetDraw()
 
 void ribi::tictactoe::QtTicTacToeWinnerDialog::SetWinnerCross()
 {
-  ui->label_winner->setPixmap(QPixmap(":/images/X.png"));
+  ui->label_winner->setPixmap(QPixmap(":/images/TicTacToeX.png"));
 }
 
 void ribi::tictactoe::QtTicTacToeWinnerDialog::SetWinnerCircle()
 {
-  ui->label_winner->setPixmap(QPixmap(":/images/O.png"));
+  ui->label_winner->setPixmap(QPixmap(":/images/TicTacToeO.png"));
 }
 
